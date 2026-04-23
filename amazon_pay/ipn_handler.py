@@ -87,107 +87,32 @@ class IpnHandler():
         Changed in version 3.4.3: This class now performs all the necessary
         certificate and hostname checks by default.
         """
-        self._validate_header()
-        self._validate_cert_url()
-        self._get_cert()
-        self._validate_signature()
-
-        return True
+        pass
 
     def _validate_header(self):
         """Compare the header topic_arn to the body topic_arn """
-        if 'X-Amz-Sns-Topic-Arn' in self._headers:
-            if self._topic_arn != self._headers.get(
-                    'X-Amz-Sns-Topic-Arn'):
-                self.error = 'Invalid TopicArn.'
-                raise ValueError('Invalid TopicArn')
-        else:
-            self.error = 'Invalid TopicArn'
-            raise ValueError('Invalid TopicArn')
-
-        return True
+        pass
 
     def _validate_cert_url(self):
         """Checks to see if the certificate URL points to a AWS endpoint and
         validates the signature using the .pem from the certificate URL.
         """
-        try:
-            url_object = urlparse(self._signing_cert_url)
-        except:
-            raise ValueError('Invalid signing cert URL.')
-
-        if url_object.scheme != 'https':
-            raise ValueError('Invalid certificate.')
-
-        if not re.search(
-                '^sns\.[a-zA-Z0-9\-]{3,}\.amazonaws\.com(\.cn)?$', url_object.netloc):
-            raise ValueError('Invalid certificate.')
-
-        if not re.search('^\/(.*)\.pem$', url_object.path):
-            raise ValueError('Invalid certificate.')
-
-        return True
+        pass
 
     def _get_cert(self):
-        try:
-            cert_req = request.urlopen(
-                url=request.Request(self._signing_cert_url))
-        except HTTPError as ex:
-            self.error = 'Error retrieving certificate.'
-            raise ValueError(
-                'Error retrieving certificate. {}'.format(
-                    ex.reason))
-
-        self._pem = str(cert_req.read(), encoding='utf-8')
-        return True
+        pass
 
     def _validate_signature(self):
         """Generate signing string and validate signature"""
-        signing_string = '{}\n{}\n{}\n{}\n{}\n{}\n{}\n{}\n{}\n{}\n'.format(
-            'Message',
-            self._message_encoded,
-            'MessageId',
-            self._message_id,
-            'Timestamp',
-            self._timestamp,
-            'TopicArn',
-            self._topic_arn,
-            'Type',
-            self._type)
-
-        crt = crypto.load_certificate(crypto.FILETYPE_PEM, self._pem)
-        signature = base64.b64decode(self._signature)
-
-        try:
-            crypto.verify(
-                crt,
-                signature,
-                signing_string.encode('utf-8'),
-                'sha1')
-        except:
-            self.error = 'Invalid signature.'
-            raise ValueError('Invalid signature.')
-
-        return True
+        pass
 
     def to_json(self):
         """Retuns notification message as JSON""" 
-        return PaymentResponse(self._xml).to_json()
+        pass
 
     def to_xml(self):
         """Retuns notification message as XML"""
-        return PaymentResponse(self._xml).to_xml()
+        pass
     
     def _sanitize_response_data(self, text):
-        editText = text
-        patterns = []
-        patterns.append(r'(?s)(<SellerNote>).*(<\/SellerNote>)')
-        patterns.append(r'(?s)(<AuthorizationBillingAddress>).*(<\/AuthorizationBillingAddress>)')
-        patterns.append(r'(?s)(<SellerAuthorizationNote>).*(<\/SellerAuthorizationNote>)')
-        patterns.append(r'(?s)(<SellerCaptureNote>).*(<\/SellerCaptureNote>)')
-        patterns.append(r'(?s)(<SellerRefundNote>).*(<\/SellerRefundNote>)')
-        replacement = r'\1 REMOVED \2'
-    
-        for pattern in patterns:
-            editText = re.sub(pattern, replacement, editText)
-        return editText
+        pass

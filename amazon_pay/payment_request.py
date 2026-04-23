@@ -50,14 +50,7 @@ class PaymentRequest:
 
     def _sign(self, string_to_sign):
         """Generate the signature for the request"""
-        signature = hmac.new(
-            self.mws_secret_key.encode('utf_8'),
-            msg=string_to_sign.encode('utf_8'),
-            digestmod=hashlib.sha256).digest()
-        signature = base64.b64encode(signature).decode()
-        self.logger.debug('string to generate signature: %s', string_to_sign)
-        self.logger.debug('signature: %s', signature)
-        return signature
+        pass
 
     def _querystring(self, params):
         """Generate the querystring to be posted to the MWS endpoint
@@ -86,99 +79,17 @@ class PaymentRequest:
 
         SellerId: Your seller or merchant identifier.
         """
-        parameters = {'AWSAccessKeyId': self.mws_access_key,
-                      'SignatureMethod': 'HmacSHA256',
-                      'SignatureVersion': '2',
-                      'Version': self._api_version,
-                      'Timestamp': datetime.datetime.utcnow().replace(
-                          microsecond=0).isoformat(sep='T') + 'Z'}
-
-        if 'SellerId' not in params:
-            parameters['SellerId'] = self.merchant_id
-
-        parameters.update({k: v for (k, v) in params.items()})
-        parse_results = parse.urlparse(self._mws_endpoint)
-
-        string_to_sign = "POST\n{}\n{}\n{}".format(
-            parse_results[1],
-            parse_results[2],
-            parse.urlencode(
-                sorted(parameters.items())).replace(
-                    '+', '%20').replace('*', '%2A').replace('%7E', '~'))
-
-        parameters['Signature'] = self._sign(string_to_sign)
-
-        ordered_parameters = OrderedDict(sorted(parameters.items()))
-        ordered_parameters.move_to_end('Signature')
-        return parse.urlencode(ordered_parameters).encode(encoding='utf_8')
+        pass
 
     def _request(self, retry_time):
-        time.sleep(retry_time)
-        data = self._querystring(self._params)
-        
-        self.logger.debug('Request Header: %s', 
-            self._sanitize_request_data(str(self._headers)))
-
-        r = requests.post(
-            url=self._mws_endpoint,
-            data=data,
-            headers=self._headers,
-            verify=True)
-        r.encoding = 'utf-8'
-        self._status_code = r.status_code
-
-        if self._status_code == 200:
-            self.success = True
-            self._should_throttle = False
-            self.response = PaymentResponse(r.text)
-            self.logger.debug('Response: %s', 
-                self._sanitize_response_data(r.text))
-        elif (self._status_code == 500 or self._status_code ==
-              503) and self.handle_throttle:
-            self._should_throttle = True
-            self.response = PaymentErrorResponse(
-                '<error>{}</error>'.format(r.status_code))
-        else:
-            self.response = PaymentErrorResponse(r.text)
-            self.logger.debug('Response: %s', 
-                self._sanitize_response_data(r.text))
+        pass
 
     def send_post(self):
         """Call request to send to MWS endpoint and handle throttle if set."""
-        if self.handle_throttle:
-            for retry_time in (0, 1, 4, 10):
-                self._request(retry_time)
-                if self.success or not self._should_throttle:
-                    break
-        else:
-            self._request(0)
+        pass
             
     def _sanitize_request_data(self, text):
-        editText = text
-        patterns = []
-        patterns.append(r'(?s)(SellerNote).*(&)')
-        patterns.append(r'(?s)(SellerAuthorizationNote).*(&)')
-        patterns.append(r'(?s)(SellerCaptureNote).*(&)')
-        patterns.append(r'(?s)(SellerRefundNote).*(&)')
-        replacement = r'\1 REMOVED \2'
-    
-        for pattern in patterns:
-            editText = re.sub(pattern, replacement, editText)
-        return editText
+        pass
     
     def _sanitize_response_data(self, text):
-        editText = text
-        patterns = []
-        patterns.append(r'(?s)(<Buyer>).*(</Buyer>)')
-        patterns.append(r'(?s)(<PhysicalDestination>).*(</PhysicalDestination>)')
-        patterns.append(r'(?s)(<BillingAddress>).*(<\/BillingAddress>)')
-        patterns.append(r'(?s)(<SellerNote>).*(<\/SellerNote>)')
-        patterns.append(r'(?s)(<AuthorizationBillingAddress>).*(<\/AuthorizationBillingAddress>)')
-        patterns.append(r'(?s)(<SellerAuthorizationNote>).*(<\/SellerAuthorizationNote>)')
-        patterns.append(r'(?s)(<SellerCaptureNote>).*(<\/SellerCaptureNote>)')
-        patterns.append(r'(?s)(<SellerRefundNote>).*(<\/SellerRefundNote>)')
-        replacement = r'\1 REMOVED \2'
-    
-        for pattern in patterns:
-            editText = re.sub(pattern, replacement, editText)
-        return editText
+        pass

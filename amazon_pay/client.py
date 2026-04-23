@@ -173,36 +173,22 @@ class AmazonPayClient:
 
     @property
     def sandbox(self):
-        return self._sandbox
+        pass
 
     @sandbox.setter
     def sandbox(self, value):
         """Set Sandbox mode"""
-        self._sandbox = value
-        self._set_endpoint()
+        pass
 
     def _set_endpoint(self):
         """Set endpoint for API calls"""
-        if self._sandbox:
-            self._mws_endpoint = \
-                'https://{}/OffAmazonPayments_Sandbox/{}'.format(
-                    self._region, self._api_version)
-        else:
-            self._mws_endpoint = \
-                'https://{}/OffAmazonPayments/{}'.format(
-                    self._region, self._api_version)
+        pass
 
     def get_login_profile(self, access_token, client_id):
         """Get profile associated with LWA user. This is a helper method for
         Login with Amazon (separate service). Added here for convenience.
         """
-        from amazon_pay.login_with_amazon import LoginWithAmazon
-        lwa_client = LoginWithAmazon(
-            client_id=client_id,
-            region=self._region_code,
-            sandbox=self._sandbox)
-        response = lwa_client.get_login_profile(access_token=access_token)
-        return response
+        pass
     
     def get_merchant_account_status(
             self,
@@ -220,15 +206,7 @@ class AmazonPayClient:
             Your marketplace web service auth token. Default: None
             
         """
-        parameters = {
-            'Action': 'GetMerchantAccountStatus'
-            }
-        
-        optionals = {
-            'SellerId': merchant_id,
-            'MWSAuthToken': mws_auth_token}
-        
-        return self._operation(params=parameters, options=optionals)
+        pass
         
     def create_order_reference_for_id(
             self,
@@ -279,25 +257,7 @@ class AmazonPayClient:
             Only use if instructed to do so by Amazon Pay. JSON string. Default: None
 
         """
-        parameters = {
-            'Action': 'CreateOrderReferenceForId',
-            'Id': object_id,
-            'IdType': object_id_type,
-            'OrderReferenceAttributes.OrderTotal.Amount': order_total,
-            'OrderReferenceAttributes.OrderTotal.CurrencyCode': self.currency_code}
-        optionals = {
-            'InheritShippingAddress': str(inherit_shipping_address).lower(),
-            'ConfirmNow': str(confirm_now).lower(),
-            'OrderReferenceAttributes.PlatformId': platform_id,
-            'OrderReferenceAttributes.SellerNote': seller_note,
-            'OrderReferenceAttributes.SellerOrderAttributes.SellerOrderId': seller_order_id,
-            'OrderReferenceAttributes.SellerOrderAttributes.StoreName': store_name,
-            'OrderReferenceAttributes.SellerOrderAttributes.CustomInformation': custom_information,
-            'SellerId': merchant_id,
-            'OrderReferenceAttributes.SupplementaryData': supplementary_data,
-            'MWSAuthToken': mws_auth_token}
-
-        return self._operation(params=parameters, options=optionals)
+        pass
 
     def get_billing_agreement_details(
             self,
@@ -327,14 +287,7 @@ class AmazonPayClient:
         mws_auth_token: string, optional
             Your marketplace web service auth token. Default: None
         """
-        parameters = {
-            'Action': 'GetBillingAgreementDetails',
-            'AmazonBillingAgreementId': amazon_billing_agreement_id}
-        optionals = {
-            'AddressConsentToken': address_consent_token,
-            'SellerId': merchant_id,
-            'MWSAuthToken': mws_auth_token}
-        return self._operation(params=parameters, options=optionals)
+        pass
 
     def set_billing_agreement_details(
             self,
@@ -386,18 +339,7 @@ class AmazonPayClient:
         mws_auth_token: string, optional
             Your marketplace web service auth token. Default: None
         """
-        parameters = {
-            'Action': 'SetBillingAgreementDetails',
-            'AmazonBillingAgreementId': amazon_billing_agreement_id}
-        optionals = {
-            'BillingAgreementAttributes.PlatformId': platform_id,
-            'BillingAgreementAttributes.SellerNote': seller_note,
-            'BillingAgreementAttributes.SellerBillingAgreementAttributes.SellerBillingAgreementId': seller_billing_agreement_id,
-            'BillingAgreementAttributes.SellerBillingAgreementAttributes.StoreName': store_name,
-            'BillingAgreementAttributes.SellerBillingAgreementAttributes.CustomInformation': custom_information,
-            'SellerId': merchant_id,
-            'MWSAuthToken': mws_auth_token}
-        return self._operation(params=parameters, options=optionals)
+        pass
 
     def confirm_billing_agreement(
             self,
@@ -419,13 +361,7 @@ class AmazonPayClient:
         mws_auth_token: string, optional
             Your marketplace web service auth token. Default: None
         """
-        parameters = {
-            'Action': 'ConfirmBillingAgreement',
-            'AmazonBillingAgreementId': amazon_billing_agreement_id}
-        optionals = {
-            'SellerId': merchant_id,
-            'MWSAuthToken': mws_auth_token}
-        return self._operation(params=parameters, options=optionals)
+        pass
 
     def validate_billing_agreement(
             self,
@@ -447,13 +383,7 @@ class AmazonPayClient:
         mws_auth_token: string, optional
             Your marketplace web service auth token. Default: None
         """
-        parameters = {
-            'Action': 'ValidateBillingAgreement',
-            'AmazonBillingAgreementId': amazon_billing_agreement_id}
-        optionals = {
-            'SellerId': merchant_id,
-            'MWSAuthToken': mws_auth_token}
-        return self._operation(params=parameters, options=optionals)
+        pass
 
     def authorize_on_billing_agreement(
             self,
@@ -546,27 +476,7 @@ class AmazonPayClient:
         mws_auth_token: string, optional
             Your marketplace web service auth token. Default: None
         """
-        parameters = {
-            'Action': 'AuthorizeOnBillingAgreement',
-            'AmazonBillingAgreementId': amazon_billing_agreement_id,
-            'TransactionTimeout': transaction_timeout,
-            'AuthorizationReferenceId': authorization_reference_id,
-            'AuthorizationAmount.Amount': authorization_amount,
-            'AuthorizationAmount.CurrencyCode': self.currency_code}
-        optionals = {
-            'CaptureNow': str(capture_now).lower(),
-            'SellerAuthorizationNote': seller_authorization_note,
-            'SoftDescriptor': soft_descriptor,
-            'SellerNote': seller_note,
-            'PlatformId': platform_id,
-            'InheritShippingAddress': str(inherit_shipping_address).lower(),
-            'SellerOrderAttributes.SellerOrderId': seller_order_id,
-            'SellerOrderAttributes.StoreName': store_name,
-            'SellerOrderAttributes.CustomInformation': custom_information,
-            'SellerOrderAttributes.SupplementaryData': supplementary_data,
-            'SellerId': merchant_id,
-            'MWSAuthToken': mws_auth_token}
-        return self._operation(params=parameters, options=optionals)
+        pass
 
     def close_billing_agreement(
             self,
@@ -594,14 +504,7 @@ class AmazonPayClient:
         mws_auth_token: string, optional
             Your marketplace web service auth token. Default: None
         """
-        parameters = {
-            'Action': 'CloseBillingAgreement',
-            'AmazonBillingAgreementId': amazon_billing_agreement_id}
-        optionals = {
-            'ClosureReason': closure_reason,
-            'SellerId': merchant_id,
-            'MWSAuthToken': mws_auth_token}
-        return self._operation(params=parameters, options=optionals)
+        pass
 
     def set_order_reference_details(
             self,
@@ -664,21 +567,7 @@ class AmazonPayClient:
         supplementary_data: string, optional
             Only use if instructed to do so by Amazon Pay. JSON string. Default: None
         """
-        parameters = {
-            'Action': 'SetOrderReferenceDetails',
-            'AmazonOrderReferenceId': amazon_order_reference_id,
-            'OrderReferenceAttributes.OrderTotal.Amount': order_total,
-            'OrderReferenceAttributes.OrderTotal.CurrencyCode': self.currency_code}
-        optionals = {
-            'OrderReferenceAttributes.PlatformId': platform_id,
-            'OrderReferenceAttributes.SellerNote': seller_note,
-            'OrderReferenceAttributes.SellerOrderAttributes.SellerOrderId': seller_order_id,
-            'OrderReferenceAttributes.SellerOrderAttributes.StoreName': store_name,
-            'OrderReferenceAttributes.SellerOrderAttributes.CustomInformation': custom_information,
-            'OrderReferenceAttributes.SellerOrderAttributes.SupplementaryData': supplementary_data,
-            'SellerId': merchant_id,
-            'MWSAuthToken': mws_auth_token}
-        return self._operation(params=parameters, options=optionals)
+        pass
 
     def set_order_attributes(
          self,
@@ -773,36 +662,7 @@ class AmazonPayClient:
         supplementary_data: string, optional
             Only use if instructed to do so by Amazon Pay. JSON string. Default: None
         '''
-
-        parameters = {
-            'Action': 'SetOrderAttributes',
-            'AmazonOrderReferenceId': amazon_order_reference_id
-        }
-
-        optionals = {
-            'OrderAttributes.OrderTotal.Amount': amount,
-            'OrderAttributes.OrderTotal.CurrencyCode': currency_code,
-            'OrderAttributes.SellerOrderAttributes.CustomInformation': custom_information,
-            'OrderAttributes.PaymentServiceProviderAttributes.PaymentServiceProviderId':
-                payment_service_provider_id,
-            'OrderAttributes.PaymentServiceProviderAttributes.PaymentServiceProviderOrderId':
-                payment_service_provider_order_id,
-            'OrderAttributes.PlatformId': platform_id,
-            'OrderAttributes.RequestPaymentAuthorization': request_payment_authorization,
-            'OrderAttributes.SellerNote': seller_note,
-            'OrderAttributes.SellerOrderAttributes.SellerOrderId': seller_order_id,
-            'OrderAttributes.SellerOrderAttributes.StoreName': store_name,
-            'OrderAttributes.SellerOrderAttributes.SupplementaryData': supplementary_data,
-            'SellerId': merchant_id,
-            'MWSAuthToken': mws_auth_token
-        }
-
-        if list_order_item_categories is not None:
-            self._enumerate(
-                'OrderAttributes.SellerOrderAttributes.OrderItemCategories.OrderItemCategory.',
-                list_order_item_categories, optionals)
-
-        return self._operation(params=parameters, options=optionals)
+        pass
 
 
     def get_order_reference_details(
@@ -841,16 +701,7 @@ class AmazonPayClient:
         mws_auth_token: string, optional
             Your marketplace web service auth token. Default: None
         """
-        parameters = {
-            'Action': 'GetOrderReferenceDetails',
-            'AmazonOrderReferenceId': amazon_order_reference_id
-        }
-        optionals = {
-            'AddressConsentToken': address_consent_token,
-            'AccessToken': access_token,
-            'SellerId': merchant_id,
-            'MWSAuthToken': mws_auth_token}
-        return self._operation(params=parameters, options=optionals)
+        pass
 
     def confirm_order_reference(
             self,
@@ -894,23 +745,7 @@ class AmazonPayClient:
             If this value is set to true, the ORO will auto-close in case no authorize is triggered within 60 minutes after the confirm. Default: None
 
         """
-        parameters = {
-            'Action': 'ConfirmOrderReference',
-            'AmazonOrderReferenceId': amazon_order_reference_id}
-        optionals = {
-            'SellerId': merchant_id,
-            'MWSAuthToken': mws_auth_token,
-            'SuccessUrl': success_url,
-            'FailureUrl': failure_url,
-            'AuthorizationAmount.Amount': authorization_amount,
-            'AuthorizationAmount.CurrencyCode': self.currency_code if currency_code is None else currency_code,
-            'ExpectImmediateAuthorization': str(expect_immediate_authorization).lower() if expect_immediate_authorization is not None else None}
-  
-        if authorization_amount == "0" or authorization_amount is None:
-            del optionals['AuthorizationAmount.Amount']
-            del optionals['AuthorizationAmount.CurrencyCode']
-
-        return self._operation(params=parameters, options=optionals)
+        pass
 
     def cancel_order_reference(
             self,
@@ -935,14 +770,7 @@ class AmazonPayClient:
         mws_auth_token: string, optional
             Your marketplace web service auth token. Default: None
         """
-        parameters = {
-            'Action': 'CancelOrderReference',
-            'AmazonOrderReferenceId': amazon_order_reference_id}
-        optionals = {
-            'CancelationReason': cancelation_reason,
-            'SellerId': merchant_id,
-            'MWSAuthToken': mws_auth_token}
-        return self._operation(params=parameters, options=optionals)
+        pass
 
     def close_order_reference(
             self,
@@ -970,14 +798,7 @@ class AmazonPayClient:
         mws_auth_token: string, optional
             Your marketplace web service auth token. Default: None
         """
-        parameters = {
-            'Action': 'CloseOrderReference',
-            'AmazonOrderReferenceId': amazon_order_reference_id}
-        optionals = {
-            'ClosureReason': closure_reason,
-            'SellerId': merchant_id,
-            'MWSAuthToken': mws_auth_token}
-        return self._operation(params=parameters, options=optionals)
+        pass
 
     def list_order_reference(
             self,
@@ -1053,41 +874,7 @@ class AmazonPayClient:
             Example: "Open", "Closed", "Suspended", "Canceled"
             Default: None       
         """
-        
-        if self.region is not None:
-            region_code = self.region.lower()
-            if region_code == 'na':
-                payment_domain = 'NA_USD'
-            elif region_code in ('uk', 'gb'):
-                payment_domain = 'EU_GBP'
-            elif region_code in ('jp', 'fe'):
-                payment_domain = 'FE_JPY' 
-            elif region_code in ('eu', 'de', 'fr', 'it', 'es', 'cy'):
-                payment_domain = 'EU_EUR'
-            else:
-                raise ValueError("Error. The current region code does not match our records")
-
-        parameters = {
-            'Action': 'ListOrderReference',
-            'QueryId': query_id,
-            'QueryIdType': query_id_type,
-            'PaymentDomain': payment_domain
-        }            
-        optionals = {
-            'CreatedTimeRange.StartTime': created_time_range_start,
-            'CreatedTimeRange.EndTime': created_time_range_end,
-            'SortOrder': sort_order,
-            'SellerId': merchant_id,
-            'MWSAuthToken': mws_auth_token,
-            'PageSize': page_size
-        }
-
-        if order_reference_status_list_filter is not None:
-            self._enumerate(
-                'OrderReferenceStatusListFilter.OrderReferenceStatus.',
-                order_reference_status_list_filter, optionals)
-
-        return self._operation(params=parameters, options=optionals)
+        pass
 
     def list_order_reference_by_next_token(
             self,
@@ -1109,14 +896,7 @@ class AmazonPayClient:
             Your marketplace web service auth token. Default: None
 
         """
-
-        parameters = {
-            'Action': 'ListOrderReferenceByNextToken',
-            'NextPageToken': next_page_token}
-        optionals = {
-            'SellerId': merchant_id,
-            'MWSAuthToken': mws_auth_token}
-        return self._operation(params=parameters, options=optionals)
+        pass
 
     def get_payment_details(
             self,
@@ -1141,73 +921,7 @@ class AmazonPayClient:
         mws_auth_token: string, optional
             Your marketplace web service auth token. Default: None
         '''
-
-        parameters = {
-            'Action': 'GetOrderReferenceDetails',
-            'AmazonOrderReferenceId': amazon_order_reference_id
-        }
-
-        optionals = {
-            'SellerId': merchant_id,
-            'MWSAuthToken': mws_auth_token
-        }
-
-        query = self._operation(params=parameters, options=optionals)
-        answer = []
-        answer.append(query)
-        queryID = json.loads(query.to_json())
-        memberID = queryID['GetOrderReferenceDetailsResponse']\
-            ['GetOrderReferenceDetailsResult']['OrderReferenceDetails']['IdList']
-
-        if memberID is not None:
-            '''
-                This check will see if the variable is in a list form or not
-                if it is not it will covert it into a single item list.
-                Otherwise, it will process the variable normally as a list.
-            '''
-            if type(memberID['member']) is not list:
-                memberID = [memberID['member']]
-            else:
-                memberID = memberID['member']
-
-            for id in memberID:
-                parameters = {
-                    'Action': 'GetAuthorizationDetails',
-                    'AmazonAuthorizationId': id
-                }
-                response = self._operation(params=parameters)
-                answer.append(response)
-                queryID = json.loads(response.to_json())
-                chargeID = queryID['GetAuthorizationDetailsResponse']\
-                    ['GetAuthorizationDetailsResult']['AuthorizationDetails']['IdList']
-
-                if chargeID is not None:
-                    chargeID = chargeID['member']
-                    parameters = {
-                        'Action': 'GetCaptureDetails',
-                        'AmazonCaptureId': chargeID
-                    }
-                    response = self._operation(params=parameters)
-                    queryID = json.loads(response.to_json())
-                    refundID = queryID['GetCaptureDetailsResponse']\
-                        ['GetCaptureDetailsResult']['CaptureDetails']['IdList']
-                    answer.append(response)
-
-                    if refundID is not None:
-                        if type(refundID['member']) is not list:
-                            refundID = [refundID['member']]
-                        else:
-                            refundID = refundID['member'] 
-
-                        for id in refundID:
-                            parameters = {
-                                'Action': 'GetRefundDetails',
-                                'AmazonRefundId': id
-                            }
-                        response = self._operation(params=parameters)
-                        answer.append(response)
-
-        return answer
+        pass
 
     def authorize(
             self,
@@ -1265,9 +979,9 @@ class AmazonPayClient:
             funds prior to fulfilling the order. Default: False
 
         soft_descriptor : string, optional
-            The description to be shown on the buyer’s payment instrument
+            The description to be shown on the buyerâ€™s payment instrument
             statement if CaptureNow is set to true. The soft descriptor sent to
-            the payment processor is: “AMZ* <soft descriptor specified here>”.
+            the payment processor is: â€œAMZ* <soft descriptor specified here>â€�.
 
         merchant_id : string, required
             Your merchant ID. If you are a marketplace enter the seller's merchant
@@ -1276,20 +990,7 @@ class AmazonPayClient:
         mws_auth_token: string, optional
             Your marketplace web service auth token. Default: None
         """
-        parameters = {
-            'Action': 'Authorize',
-            'AmazonOrderReferenceId': amazon_order_reference_id,
-            'TransactionTimeout': transaction_timeout,
-            'AuthorizationReferenceId': authorization_reference_id,
-            'AuthorizationAmount.Amount': authorization_amount,
-            'AuthorizationAmount.CurrencyCode': self.currency_code}
-        optionals = {
-            'SellerAuthorizationNote': seller_authorization_note,
-            'CaptureNow': str(capture_now).lower(),
-            'SoftDescriptor': soft_descriptor,
-            'SellerId': merchant_id,
-            'MWSAuthToken': mws_auth_token}
-        return self._operation(params=parameters, options=optionals)
+        pass
 
     def get_authorization_details(
             self,
@@ -1312,13 +1013,7 @@ class AmazonPayClient:
         mws_auth_token: string, optional
             Your marketplace web service auth token. Default: None
         """
-        parameters = {
-            'Action': 'GetAuthorizationDetails',
-            'AmazonAuthorizationId': amazon_authorization_id}
-        optionals = {
-            'SellerId': merchant_id,
-            'MWSAuthToken': mws_auth_token}
-        return self._operation(params=parameters, options=optionals)
+        pass
 
     def capture(
             self,
@@ -1353,9 +1048,9 @@ class AmazonPayClient:
             emails to the buyer. Maximum: 255 characters, Default: None
 
         soft_descriptor : string, optional
-            The description to be shown on the buyer’s payment instrument
+            The description to be shown on the buyerâ€™s payment instrument
             statement. The soft descriptor sent to the payment processor is:
-            “AMZ* <soft descriptor specified here>”.
+            â€œAMZ* <soft descriptor specified here>â€�.
 
         merchant_id : string, required
             Your merchant ID. If you are a marketplace enter the seller's merchant
@@ -1364,18 +1059,7 @@ class AmazonPayClient:
         mws_auth_token: string, optional
             Your marketplace web service auth token. Default: None
         """
-        parameters = {
-            'Action': 'Capture',
-            'AmazonAuthorizationId': amazon_authorization_id,
-            'CaptureReferenceId': capture_reference_id,
-            'CaptureAmount.Amount': capture_amount,
-            'CaptureAmount.CurrencyCode': self.currency_code}
-        optionals = {
-            'SellerCaptureNote': seller_capture_note,
-            'SoftDescriptor': soft_descriptor,
-            'SellerId': merchant_id,
-            'MWSAuthToken': mws_auth_token}
-        return self._operation(params=parameters, options=optionals)
+        pass
 
     def get_capture_details(
             self,
@@ -1398,13 +1082,7 @@ class AmazonPayClient:
         mws_auth_token: string, optional
             Your marketplace web service auth token. Default: None
         """
-        parameters = {
-            'Action': 'GetCaptureDetails',
-            'AmazonCaptureId': amazon_capture_id}
-        optionals = {
-            'SellerId': merchant_id,
-            'MWSAuthToken': mws_auth_token}
-        return self._operation(params=parameters, options=optionals)
+        pass
 
     def close_authorization(
             self,
@@ -1431,14 +1109,7 @@ class AmazonPayClient:
         mws_auth_token: string, optional
             Your marketplace web service auth token. Default: None
         """
-        parameters = {
-            'Action': 'CloseAuthorization',
-            'AmazonAuthorizationId': amazon_authorization_id}
-        optionals = {
-            'ClosureReason': closure_reason,
-            'SellerId': merchant_id,
-            'MWSAuthToken': mws_auth_token}
-        return self._operation(params=parameters, options=optionals)
+        pass
 
     def refund(
             self,
@@ -1467,9 +1138,9 @@ class AmazonPayClient:
             The amount to refund. This amount cannot exceed:
                 In the US: the lesser of 15% or $75 above the captured amount
                     less the amount already refunded on the capture.
-                In the UK: the lesser of 15% or £75 above the captured amount
+                In the UK: the lesser of 15% or Â£75 above the captured amount
                     for the Capture object.
-                In Germany: the lesser of 15% or €75 above the captured amount
+                In Germany: the lesser of 15% or â‚¬75 above the captured amount
                     for the Capture object.
 
         seller_refund_note : string, optional
@@ -1477,9 +1148,9 @@ class AmazonPayClient:
             buyer. Maximum: 255 characters, Default: None
 
         soft_descriptor : string, optional
-            The description to be shown on the buyer’s payment instrument
+            The description to be shown on the buyerâ€™s payment instrument
             statement. The soft descriptor sent to the payment processor is:
-            “AMZ* <soft descriptor specified here>”.
+            â€œAMZ* <soft descriptor specified here>â€�.
 
         merchant_id : string, required
             Your merchant ID. If you are a marketplace enter the seller's merchant
@@ -1488,18 +1159,7 @@ class AmazonPayClient:
         mws_auth_token: string, optional
             Your marketplace web service auth token. Default: None
         """
-        parameters = {
-            'Action': 'Refund',
-            'AmazonCaptureId': amazon_capture_id,
-            'RefundReferenceId': refund_reference_id,
-            'RefundAmount.Amount': refund_amount,
-            'RefundAmount.CurrencyCode': self.currency_code}
-        optionals = {
-            'SellerRefundNote': seller_refund_note,
-            'SoftDescriptor': soft_descriptor,
-            'SellerId': merchant_id,
-            'MWSAuthToken': mws_auth_token}
-        return self._operation(params=parameters, options=optionals)
+        pass
 
     def get_refund_details(
             self,
@@ -1520,21 +1180,12 @@ class AmazonPayClient:
         mws_auth_token: string, optional
             Your marketplace web service auth token. Default: None
         """
-        parameters = {
-            'Action': 'GetRefundDetails',
-            'AmazonRefundId': amazon_refund_id}
-        optionals = {
-            'SellerId': merchant_id,
-            'MWSAuthToken': mws_auth_token}
-        return self._operation(params=parameters, options=optionals)
+        pass
 
     def get_service_status(self):
         """Returns the operational status of the Off-Amazon Payments API section.
         """
-        parameters = {
-            'Action': 'GetServiceStatus'}
-
-        return self._operation(params=parameters)
+        pass
 
     def charge(
             self,
@@ -1597,133 +1248,29 @@ class AmazonPayClient:
             Your marketplace web service auth token. Default: None
 
         soft_descriptor : string, optional
-            The description to be shown on the buyer’s payment instrument
+            The description to be shown on the buyerâ€™s payment instrument
             statement if CaptureNow is set to true. The soft descriptor sent to
-            the payment processor is: “AMZ* <soft descriptor specified here>”.
+            the payment processor is: â€œAMZ* <soft descriptor specified here>â€�.
         """
-
-        if self.is_order_reference_id(amazon_reference_id):
-            # set
-            ret = self.set_order_reference_details(
-                amazon_order_reference_id=amazon_reference_id,
-                order_total=charge_amount,
-                platform_id=platform_id,
-                seller_note=charge_note,
-                seller_order_id=charge_order_id,
-                store_name=store_name,
-                custom_information=custom_information,
-                merchant_id=merchant_id,
-                mws_auth_token=mws_auth_token)
-            if ret.success:
-                # confirm
-                ret = self.confirm_order_reference(
-                    amazon_order_reference_id=amazon_reference_id,
-                    merchant_id=merchant_id,
-                    mws_auth_token=mws_auth_token)
-                if ret.success:
-                    # auth
-                    ret = self.authorize(
-                        amazon_order_reference_id=amazon_reference_id,
-                        authorization_reference_id=authorize_reference_id,
-                        authorization_amount=charge_amount,
-                        seller_authorization_note=charge_note,
-                        transaction_timeout=0,
-                        capture_now=True,
-                        soft_descriptor=soft_descriptor,
-                        merchant_id=merchant_id,
-                        mws_auth_token=mws_auth_token)
-                    return ret
-                else:
-                    return ret
-            else:
-                return ret
-
-        if self.is_billing_agreement_id(amazon_reference_id):
-            """Since this is a billing agreement we need to see if details have
-            already been set. If so, we just need to authorize.
-            """
-            ret = self.get_billing_agreement_details(
-                amazon_billing_agreement_id=amazon_reference_id,
-                address_consent_token=None,
-                merchant_id=merchant_id,
-                mws_auth_token=mws_auth_token)
-            if ret.to_dict().get('GetBillingAgreementDetailsResponse').get(
-                'GetBillingAgreementDetailsResult').get(
-                    'BillingAgreementDetails').get(
-                        'BillingAgreementStatus').get('State') == 'Draft':
-                # set
-                ret = self.set_billing_agreement_details(
-                    amazon_billing_agreement_id=amazon_reference_id,
-                    platform_id=platform_id,
-                    seller_note=charge_note,
-                    seller_billing_agreement_id=charge_order_id,
-                    store_name=store_name,
-                    custom_information=custom_information,
-                    merchant_id=merchant_id,
-                    mws_auth_token=mws_auth_token)
-                if ret.success:
-                    # confirm
-                    ret = self.confirm_billing_agreement(
-                        amazon_billing_agreement_id=amazon_reference_id,
-                        merchant_id=merchant_id,
-                        mws_auth_token=mws_auth_token)
-                    if not ret.success:
-                        return ret
-                else:
-                    return ret
-            # auth
-            ret = self.authorize_on_billing_agreement(
-                amazon_billing_agreement_id=amazon_reference_id,
-                authorization_reference_id=authorize_reference_id,
-                authorization_amount=charge_amount,
-                seller_authorization_note=charge_note,
-                transaction_timeout=0,
-                capture_now=True,
-                soft_descriptor=soft_descriptor,
-                seller_note=charge_note,
-                platform_id=platform_id,
-                seller_order_id=charge_order_id,
-                store_name=store_name,
-                custom_information=custom_information,
-                inherit_shipping_address=True,
-                merchant_id=merchant_id,
-                mws_auth_token=mws_auth_token)
-            return ret
+        pass
 
     def is_order_reference_id(self, amazon_reference_id):
         """Checks if Id is order reference. P or S at the beginning indicate a
         order reference ID.
         """
-        return re.search('^(P|S)', amazon_reference_id)
+        pass
 
     def is_billing_agreement_id(self, amazon_reference_id):
         """Checks if Id is billing agreement. B or C at the beginning indicate a
         billing agreement ID
         """
-        return re.search('^(B|C)', amazon_reference_id)
+        pass
 
     def _operation(self, params, options=None):
         """Parses required and optional parameters and passes to the Request
         object.
         """
-
-        if options is not None:
-            for opt in options.keys():
-                if options[opt] is not None:
-                    params[opt] = options[opt]
-
-        request = PaymentRequest(
-            params=params,
-            config={'mws_access_key': self.mws_access_key,
-                    'mws_secret_key': self.mws_secret_key,
-                    'api_version': self._api_version,
-                    'merchant_id': self.merchant_id,
-                    'mws_endpoint': self._mws_endpoint,
-                    'headers': self._headers,
-                    'handle_throttle': self.handle_throttle})
-
-        request.send_post()
-        return request.response
+        pass
  
     def _enumerate(
         self,
@@ -1731,38 +1278,4 @@ class AmazonPayClient:
         filter_types,
         optionals):
 
-        def enumerate_param(param, values):
-            """
-                Builds a dictionary of an enumerated parameter from the filter list.
-                This is currently used for two API calls in the client. Specifically,
-                set_order_attributes & list_order_reference
-                Example: (For set_order_attributes)
-                enumerate_param(
-                'OrderAttributes.SellerOrderAttributes.OrderItemCategories.OrderItemCategory.',
-                (["Antiques", "Outdoor"])
-                returns
-                {
-                OrderAttributes.SellerOrderAttributes.OrderItemCategories.OrderItemCategory.1:
-                    Antiques,
-                OrderAttributes.SellerOrderAttributes.OrderItemCategories.OrderItemCategory.2:
-                    Outdoor
-                }
-            """
-            params = {}
-            if values is not None:
-                if not param.endswith('.'):
-                    param = "%s." % param
-                for num, value in enumerate(values):
-                    params['%s%d' % (param, (num + 1))] = value
-            return params
-
-        """This will apply your filters from the list filter parameter"""
-        if isinstance(filter_types, list):
-            optionals.update(enumerate_param(category, filter_types))
-        else:
-            if ',' in filter_types:
-                filter_types = filter_types.replace(' ','')
-                filter_types = filter_types.split(',')
-                optionals.update(enumerate_param(category, filter_types))
-            else:
-                raise Exception("Invalid format for this request.")
+        pass

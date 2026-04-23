@@ -58,45 +58,23 @@ class PaymentResponse:
 
     def _namespace(self, element):
         """Get XML namespace"""
-        ns = re.match('\{.*\}', element.tag)
-        return ns.group(0) if ns else ''
+        pass
 
     def to_xml(self):
         """Return XML"""
-        return self._xml
+        pass
 
     def to_json(self):
         """Return JSON"""
-        return json.dumps(self._etree_to_dict(self._root), ensure_ascii=False)
+        pass
 
     def to_dict(self):
         """Return Dictionary"""
-        return self._etree_to_dict(self._root)
+        pass
 
     def _etree_to_dict(self, t):
         """Convert XML to Dictionary"""
-        d = {t.tag.replace(self._ns, ''): {} if t.attrib else None}
-        children = list(t)
-        if children:
-            dd = defaultdict(list)
-            for dc in map(self._etree_to_dict, children):
-                for k, v in dc.items():
-                    dd[k].append(v)
-            d = {
-                t.tag.replace(self._ns, ''): {
-                    k: v[0] if len(v) == 1 else v for k,
-                    v in dd.items()}}
-        if t.attrib:
-            d[t.tag.replace(self._ns, '')].update(('@' + k, v)
-                                                  for k, v in t.attrib.items())
-        if t.text:
-            text = t.text.strip()
-            if children or t.attrib:
-                if text:
-                    d[t.tag.replace(self._ns, '')]['#text'] = text
-            else:
-                d[t.tag.replace(self._ns, '')] = text
-        return d
+        pass
 
 
 class PaymentErrorResponse(PaymentResponse):

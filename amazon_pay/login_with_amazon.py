@@ -33,27 +33,4 @@ class LoginWithAmazon:
 
     def get_login_profile(self, access_token):
         """Get profile associated with LWA user."""
-        token_info = requests.get(
-            url='{}/auth/o2/tokeninfo'.format(self._endpoint),
-            headers={'x-amz-access-token': access_token},
-            params=None,
-            verify=True)
-
-        token_decoded = token_info.json()
-
-        if 'error' in token_decoded:
-            raise ValueError(token_decoded['error'])
-
-        if 'aud' not in token_decoded:
-            raise ValueError('Client Id not present.')
-
-        if token_decoded['aud'] != self._client_id:
-            raise ValueError('Invalid client Id.')
-
-        profile = requests.get(
-            url='{}/user/profile'.format(self._endpoint),
-            headers={'x-amz-access-token': access_token},
-            params=None,
-            verify=True)
-
-        return profile.json()
+        pass
